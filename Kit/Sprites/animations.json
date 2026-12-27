@@ -1,0 +1,222 @@
+{
+  "pilote-est-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-est-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-ouest-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-ouest-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-nord-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-nord-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-sud-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "pilote-sud-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-est-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-est-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-ouest-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-ouest-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-nord-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-nord-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-sud-repos": {
+    "width": 32,
+    "height": 32,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "echo-sud-marche": {
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "anchor": [
+      16,
+      30
+    ]
+  },
+  "sas": {
+    "width": 64,
+    "height": 64,
+    "frames": 9,
+    "fps": 16,
+    "loop": false,
+    "anchor": [
+      32,
+      62
+    ]
+  },
+  "plaque": {
+    "width": 32,
+    "height": 16,
+    "frames": 2,
+    "fps": 6,
+    "loop": false,
+    "anchor": [
+      16,
+      14
+    ]
+  },
+  "retour": {
+    "width": 48,
+    "height": 48,
+    "frames": 12,
+    "fps": 18,
+    "loop": false,
+    "anchor": [
+      24,
+      46
+    ]
+  },
+  "raie": {
+    "width": 240,
+    "height": 64,
+    "frames": 16,
+    "fps": 6,
+    "loop": true,
+    "anchor": [
+      120,
+      62
+    ]
+  }
+}

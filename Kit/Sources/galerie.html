@@ -1,0 +1,45 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Echo Protocol · Atlas graphique</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07131f;color:#f4f4e9;font:17px/1.5 Arial,sans-serif}main{max-width:1100px;margin:auto}section{padding:5%;border-bottom:1px solid #20394b}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,b,footer,button,select{font:bold 14px monospace;letter-spacing:1px;color:#56e8e1}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;line-height:1.1;margin:26px 0}p{color:#bbd1df;max-width:78ch}canvas,img{display:block;width:100%;image-rendering:pixelated}header img{width:235px;max-width:100%}button,select{background:#10273b;border:1px solid #395c77;padding:10px;min-height:44px;cursor:pointer}button:hover{border-color:#56e8e1}footer{margin-top:18px;color:#ffbf59}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}.card{background:#10273b;padding:18px;min-width:0}.card img{height:110px;object-fit:contain}.card canvas{height:155px;object-fit:contain}.card b{display:block;margin-bottom:10px}.swatch{height:46px;margin:0 0 12px;border:1px solid #ffffff30}.three{grid-template-columns:repeat(3,1fr)}#stage{margin-top:24px}#pause{color:#ffbf59}small{color:#bdcfdf} @media(max-width:660px){.grid{grid-template-columns:1fr}.card canvas{height:130px}}
+@page{size:1100px 840px;margin:0}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{height:840px;padding:45px 65px;break-after:page;position:relative}section:last-child{break-after:auto}footer{position:absolute;bottom:38px;left:65px;right:65px}button,select{display:none}#stage{width:94%;margin:24px auto}.card canvas{height:135px}h1{font-size:46px}.card img{height:100px}}
+</style>
+<main>
+<section><header><img data-logo="nuit" alt="Echo Protocol"><span>ABYSS PROTOCOL &nbsp; / &nbsp; ATLAS GRAPHIQUE &nbsp; 01</span></header>
+<canvas id=stage aria-label="Le sas et ses deux plongeurs"></canvas>
+<footer><span>01 &nbsp; / &nbsp; LE SAS &nbsp; · &nbsp; ÉTUDE DE MOUVEMENT</span><button id=pause>Pause</button></footer></section>
+<section><header>02 &nbsp; / &nbsp; IDENTITÉ</header><h1>Une boucle ouverte sur le temps</h1><p>Le cercle interrompu entoure le E d’Echo Protocol. Le carré ambre marque l’instant où un écho agit sur le monde. Garder ce point visible sur les fonds colorés.</p>
+<div class=grid><div class=card><img data-logo=nuit alt=Nuit></div><div class=card style="background:#f4f4e9"><img data-logo=clair alt=Clair></div><div class=card><img data-logo=mono alt=Monochrome></div><div class=card><img data-logo=icone alt=Icône></div></div>
+<b>ZONE DE PROTECTION</b><p>Laisser au moins la largeur du carré ambre de chaque côté. Prévoir 144 px pour la signature complète, 32 px pour le symbole seul. Sur une image chargée, utiliser un aplat abysse. Préserver les proportions et les angles droits.</p>
+<footer>EP &nbsp; / &nbsp; 02 <span>SVG + PNG</span></footer></section>
+<section><header>03 &nbsp; / &nbsp; COULEURS ET INTERFACE</header><h1>Lire la scène en un regard</h1>
+<div class="grid three" id=palette></div>
+<b>TYPOGRAPHIE ET CONTRASTE</b><p>Réserver le lettrage pixel à la signature. Pour les commandes et le chronomètre, utiliser une monospace système grasse de 16 px avec chiffres tabulaires. Pour les consignes, Arial ou sans-serif de 16 px, interligne 1,5. Poser les textes clairs sur Abysse. Viser au moins 4,5:1 pour le texte courant.</p>
+<p>En haut, nom de salle et temps restant. En bas, temps écoulé sur chaque piste. Dans un cycle de 20 secondes, 4 secondes placent le curseur à un cinquième du parcours.</p>
+<footer>EP &nbsp; / &nbsp; 03 <span>SRGB &nbsp; / &nbsp; SIX REPÈRES</span></footer></section>
+<section><header>04 &nbsp; / &nbsp; PERSONNAGES <select id=dir aria-label=Orientation><option>est</option><option>ouest</option><option>nord</option><option>sud</option></select></header><h1>Un plongeur, plusieurs passages</h1>
+<div class=grid id=actors></div>
+<p>Aligner les pieds à (16, 30) dans chaque case de 32 × 32 px. Le présent passe devant les échos. En cas de croisement, décaler les numéros de piste, jamais les sprites. Le triangle du joueur reste au-dessus du casque.</p>
+<footer>EP &nbsp; / &nbsp; 04 <span>4 DIRECTIONS &nbsp; / &nbsp; 2 ÉTATS</span></footer></section>
+<section><header>05 &nbsp; / &nbsp; MOUVEMENT</header><h1>Du contact au passage</h1><div class=grid id=objects></div>
+<p>À l’activation, passer immédiatement à la plaque enfoncée et allumer son câble. Ouvrir le sas en 0,5 s, puis maintenir la dernière image. La simulation décide du passage. À la fermeture, inverser les images.</p>
+<p>En mouvement réduit, figer la raie et le repos. Montrer directement les états mécaniques et remplacer l’anneau de retour par un changement de numéro de piste.</p>
+<footer>EP &nbsp; / &nbsp; 05 <span>LECTURE GAUCHE → DROITE</span></footer></section>
+<section><header>06 &nbsp; / &nbsp; ENVIRONNEMENTS</header><h1>Trois profondeurs</h1><div class=grid id=land></div><p>Assembler de l’arrière vers l’avant l’eau, la raie, la structure, les mécanismes, les personnages et l’interface. Garder le mouvement ambiant derrière les vitres. Afficher les pixels sans lissage à un multiple entier de 480 × 270.</p><footer>EP &nbsp; / &nbsp; 06 <span>GRILLE &nbsp; / &nbsp; 32 PX</span></footer></section>
+</main><script>
+/*ART*/
+const el=id=>document.getElementById(id)
+document.querySelectorAll('[data-logo]').forEach(a=>a.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(files['Logo/'+a.dataset.logo+'.svg']))
+Object.entries(colors).forEach(([n,f],i)=>el('palette').innerHTML+='<div class=card><div class=swatch style="background:'+f+'"></div><b>'+n+' · '+f+'</b><small>'+['Eau hors du trajet','Joints des dalles','Triangle et forme pleine','Trame et numéro','Lettre et câble','Hachures et alerte'][i]+'</small></div>')
+function card(parent,title,a){let d=document.createElement('div');d.className='card';d.innerHTML='<b>'+title+'</b>';d.append(a);el(parent).append(d);return a}
+let clips=['pilote-est-repos','echo-est-repos','pilote-est-marche','echo-est-marche','sas','plaque','retour','raie'].map((id,i)=>{
+ let m=meta[id];return [card(i<4?'actors':'objects',['Présent · repos','Écho · repos','Présent · marche','Écho · marche','Sas','Plaque A · 2 états','Retour','Raie'][i]+(i===5?'':' · '+m.fps+' i/s'),canvas(m.width,m.height)),id]})
+for(let name of ['sas','serre','faille','dalles'])card('land',name.toUpperCase(),art['Decors/'+name])
+function render(t){
+ let a=el('stage');a.width=480;a.height=270;a.getContext('2d').drawImage(scene(Math.min(8,t%9)),0,0)
+ for(let [v,id] of clips){let m=meta[id];c=v.getContext('2d');c.clearRect(0,0,v.width,v.height)
+ frame(id.replace('-est-','-'+el('dir').value+'-'),id==='plaque'?Math.floor(t)%2:id==='sas'?Math.min(8,Math.floor(t%1.5*16)):Math.floor(t*m.fps)%m.frames,0,0)}}
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,time=4.55,last=0
+function sync(){el('pause').textContent=running?'Pause':'Lecture';render(time)}
+el('pause').onclick=()=>{running=!running;sync()};el('dir').onchange=sync;sync()
+function tick(now){if(now-last>=50){if(running){time+=Math.min(.1,(now-last)/1000);render(time)}last=now}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+</script></html>

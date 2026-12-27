@@ -1,0 +1,25 @@
+const Room=require('../game/core.js'),assert=require('node:assert/strict')
+function run(rate){
+ const r=new Room()
+ function play(n,d){for(let i=0;i<n*rate/60;i++)for(let j=0;j<60/rate;j++)r.step(d)}
+ play(240,-1);assert.equal(r.x,-240);assert(r.contact())
+ r.record();assert.equal(r.tracks[0].length,1201)
+ play(120,1);assert.equal(r.x,120);play(120,1);assert.equal(r.x,120);assert(r.contact())
+ play(120,0);play(120,1);assert.equal(r.tick,480);assert.equal(r.mode,'won')
+ r.retry();play(120,1);play(960,0);play(120,1);assert.equal(r.mode,'won');assert.equal(r.tick,1200)
+ return r
+}
+assert.deepEqual(run(30),run(60))
+let r=new Room()
+r.step(-1);r.record();for(let i=1;i<30;i++)r.step(0)
+assert.equal(r.tracks[0][1200].x,-30)
+for(let i=0;i<3600;i++)r.step(1)
+assert.equal(r.mode,'full');assert.equal(r.tracks.length,3)
+r.undo();assert.equal(r.tracks.length,2);r.retry();assert.equal(r.tracks.length,2)
+r=new Room()
+for(let i=0;i<240;i++)r.step(-1)
+for(let i=0;i<960;i++)r.step(1)
+assert.equal(r.tracks[0][1200].x,120)
+for(let i=0;i<360;i++)r.step(1)
+assert.equal(r.mode,'won')
+console.log('core OK')

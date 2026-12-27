@@ -1,0 +1,65 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Protocol · Le sas</title>
+<style>
+*{box-sizing:border-box}body{color:#f4f4e9;background:radial-gradient(ellipse at 50% 0,#133746,#07131f 75%);margin:auto;width:min(1000px,94%);min-height:100vh;padding:5vh 0;font:16px system-ui}header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,small,button,output,footer{font:600 13px monospace;letter-spacing:1px}header,footer{color:#88a8b6}strong{color:#56e8e1}h1{font-size:clamp(25px,5vw,50px);letter-spacing:-.05em;margin:18px 0}button{padding:12px 16px;border:1px solid #426573;background:#102634;color:#eee;cursor:pointer;border-radius:5px;min-height:44px}button[aria-pressed=true]{background:#56e8e1;color:#07131f}button:hover{border-color:white}svg{width:100%;display:block;background:#071421;border:1px solid #314b5b;border-radius:12px;margin:14px 0}text{font: bold 16px monospace;fill:#b6cdd9;letter-spacing:1px}input{accent-color:#56e8e1;width:100%;cursor:pointer;margin:12px 0}output{font-size:20px;color:#ffbf59}p{line-height:1.5;margin:10px 0 24px}#explain{padding:16px;background:#142d3b;border-left:3px solid #ffbf59;min-height:80px}footer{font-weight:400;letter-spacing:0}nav{justify-content:flex-start}nav button{flex:1;padding:5px} @media(max-width:650px){body{padding-top:18px}text{font-size:22px}header{font-size:11px}}
+</style>
+<header><strong>◈ ECHO PROTOCOL</strong>ÉTUDE DE JEU &nbsp; / &nbsp; 01</header>
+<section><h1>Le sas</h1><div><button id="one">Boucle 1</button> <button id="two">Boucle 2</button></div></section>
+<p>Déplace le curseur pour comparer les deux passages dans la même salle.</p>
+<svg viewBox="0 0 960 338" role="img" aria-label="Couloir vu du dessus. La plaque A est à gauche du départ. Le verrou et la sortie sont à droite.">
+<defs>
+<pattern id="tiles" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#20394b"/><path d="M2 44V2H44" fill="none" stroke="#335466"/><path d="M6 6h3M38 38h3" stroke="#0e202f" stroke-width="3"/></pattern>
+<pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#ffbf59" stroke-width="5"/></pattern>
+<g id="suit" fill="currentColor"><path d="M-13-22H13V-17H18V0H14V4H10V7H16V17H10V22H2V16H-2V22H-10V17H-16V7H-10V4H-14V0H-18V-17H-13Z"/><path fill="#07131f" d="M-12-13H12V-2H-12Z M-6 6H6V11H-6Z"/><path d="M-8-9H-1V-6H-8Z"/></g>
+</defs>
+<path fill="#112c3c" stroke="#426376" stroke-width="3" d="M48 112H912V224H48Z"/>
+<rect x="48" y="122" width="864" height="92" fill="url(#tiles)"/>
+<path d="M72 157V68H696V144" fill="none" stroke="#403d37" stroke-width="9"/>
+<path id="wire" d="M72 157V68H696V144" fill="none" stroke="#ffbf59" stroke-width="4" stroke-dasharray="9 6"/>
+<rect id="plate" x="50" y="145" width="44" height="46" rx="5" fill="#402f22" stroke="#ffbf59" stroke-width="3"/>
+<text x="72" y="33" text-anchor="middle">PLAQUE A</text>
+<path d="M432 195H480" stroke="#f4f4e9" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="456" y="260" text-anchor="middle">DÉPART</text>
+<path d="M684 112H708V143H684ZM684 193H708V224H684Z" fill="url(#stripes)"/>
+<path id="gate" d="M696 143V193" stroke="#ffbf59" stroke-width="10"/>
+<text id="lock" x="696" y="33" text-anchor="middle"></text>
+<path d="M888 137V198M856 168H900M884 152L900 168L884 184" fill="none" stroke="#56e8e1" stroke-width="4"/>
+<text x="888" y="260" text-anchor="middle">SORTIE</text>
+<g id="echo" color="#56e8e1"><use href="#suit"/><rect x="-22" y="-26" width="44" height="52" fill="none" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"/><text y="-34" text-anchor="middle" style="fill:#56e8e1">01</text></g>
+<g id="actor" color="#f4f4e9"><use href="#suit"/><path d="M-8-37H8L0-28Z"/></g>
+<text x="43" y="307" style="fill:#f4f4e9">▼ TOI</text><text x="202" y="307" style="fill:#56e8e1">01  ÉCHO</text><text id="state" x="914" y="307" text-anchor="end" style="fill:#ffbf59"></text>
+</svg>
+<section><small>TEMPS ÉCOULÉ</small><output id="time"></output></section>
+<input aria-label="Secondes écoulées" id="slider" type="range" min="0" max="20" value="4" step=".5">
+<nav id="stops"></nav>
+<p aria-live="polite" id="explain"></p>
+<footer>Schéma interactif · Trajectoires préparées, sans moteur de jeu.<span>EP–01 / Version 0.1</span></footer>
+<script>
+const el=id=>document.getElementById(id)
+let loop=2
+function show(t){
+ const second=loop===2
+ const end=second?8:20
+ t=Math.min(t,end)
+ el('slider').max=end;el('slider').value=t
+ el('one').setAttribute('aria-pressed',!second);el('two').setAttribute('aria-pressed',second)
+ el('time').textContent=t.toLocaleString('fr')+' s / 20 s'
+ const a=456-96*Math.min(t,4),b=456+96*(Math.min(t,2)+Math.max(0,t-6))
+ el('actor').setAttribute('transform','translate('+(second?b:a)+' 168)')
+ el('echo').style.display=second&&t?'':'none'
+ el('echo').setAttribute('transform','translate('+a+' 168)')
+ const open=t>=4
+ el('gate').style.display=open?'none':''
+ el('lock').textContent=open?'SAS OUVERT':'SAS FERMÉ'
+ el('wire').style.opacity=open?1:.25
+ el('plate').style.fill=open?'#cc8933':'#402f22'
+ el('state').textContent=second&&t===8?'SORTIE ATTEINTE':open?'A · CONTACT':'A · LIBRE'
+ el('explain').textContent=second?(t<2?'Tu avances vers la droite. Ton écho reprend le trajet de la première boucle vers la gauche.':t<4?'La porte est encore fermée. Ton écho n’a pas atteint A.':t<6?'Ton écho vient d’ouvrir le sas. Tu peux déjà passer. Dans cet exemple, tu attends deux secondes pour observer le circuit.':t<8?'Tu franchis le sas pendant que ton écho maintient la plaque.':'Victoire en deux boucles. Il reste douze secondes au compteur.'):t<4?'Va sur la plaque A. Le câble indique la porte qu’elle commande.':t<20?'La plaque ouvre la porte. Si tu la quittes, le sas se referme. Reste sur place ou valide la piste avec Espace dans le futur jeu.':'La boucle se termine. Sélectionne Boucle 2 pour voir ton trajet rejoué.'
+ for(const btn of el('stops').children)btn.hidden=+btn.value>end
+}
+for(const v of [0,2,4,6,8,20]){let button=document.createElement('button');button.textContent=v+' s';button.value=v;button.onclick=()=>show(v);el('stops').append(button)}
+el('slider').oninput=e=>show(+e.target.value)
+el('one').onclick=()=>{loop=1;show(0)}
+el('two').onclick=()=>{loop=2;show(0)}
+show(4)
+</script></html>
