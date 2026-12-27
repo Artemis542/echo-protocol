@@ -26,3 +26,6 @@ Simulation fixe et rendu Canvas autonome. Tests Node réussis sur l’équivalen
 
 ## Publication initiale · GitHub
 Licence personnelle et éducative, politique de marque et capture du niveau ajoutées. Sur copie propre, scripts/build.py reproduit index.html octet pour octet. scripts/check_docs.py, node scripts/test.cjs et python3 scripts/browser.py réussissent. Le motif de clé apparent dans le HTML provient du PNG du sas encodé en base64, vérifié par décodage. Pas de déploiement web dans ce lot.
+
+## Démo publique du sas
+[Démo](https://echo-protocol-artemis542.curlybison8.chatgpt.site/) sur ChatGPT Sites. Jeu issu de fd30173, révision hébergée 50f149b. Simulation Node et contrôle documentaire réussis. Accès public confirmé sans connexion par HTTP 200 et comparaison octet par octet avec index.html. Pour revenir à cette version, republier cet index depuis fd30173.

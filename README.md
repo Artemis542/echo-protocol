@@ -1,5 +1,9 @@
 # Echo Protocol · Le sas
 
+**[Jouer à Echo Protocol dans le navigateur](https://echo-protocol-artemis542.curlybison8.chatgpt.site/)**
+
+Sans installation ni compte. Clique sur le sol ou utilise les flèches pour avancer. Sur la plaque A, appuie sur Espace ou touche « Créer l’écho ».
+
 Dans une station sous-marine, la porte du sas ne reste ouverte que si quelqu’un maintient la plaque A. Tu es seul. Enregistre ton trajet pendant une boucle de 20 secondes et coopère avec ton écho au passage suivant.
 
 ![Le plongeur traverse le sas pendant que son écho maintient la plaque A](docs/Le-Sas.png)
